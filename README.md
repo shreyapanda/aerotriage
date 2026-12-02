@@ -162,19 +162,4 @@ Trade-offs:
 - Policy rules are illustrative and simple. They do not model real regulations.
 - The interface was checked in headless Chromium at laptop size. Phone layouts and other browsers were not checked.
 
-## 8. Screenshots
 
-Add these four images to `docs/` before submitting.
-
-- `docs/dashboard.png`: the dashboard after a batch run
-- `docs/ticket-detail.png`: a ticket showing original text next to what the model received
-- `docs/review-queue.png`: the review queue
-- `docs/security-tests.png`: the security tests with the live demo
-
-## 9. Total hours
-
-Total hours:
-
-## 10. Demo video
-
-Demo video link:
