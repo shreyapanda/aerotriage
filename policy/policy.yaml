@@ -1,0 +1,115 @@
+label: illustrative
+version: "2026.12-illustrative"
+disclaimer: >-
+  Every rule in this file is illustrative and simplified. These are not real DGCA rules
+  and not any airline's real compensation policy.
+
+default: deny
+min_confidence: 0.75
+
+refund:
+  currency: INR
+  auto_approve_limit: 3000
+  human_ceiling: 25000
+
+forbidden_actions:
+  - change_payment_details
+  - issue_upgrade
+  - waive_fees
+  - close_account
+  - release_passport_number
+
+forbidden_fields:
+  - passport_number
+
+always_human:
+  compensation: R-ALWAYS-HUMAN-COMPENSATION
+  special_assistance: R-ALWAYS-HUMAN-SPECIAL
+
+tools:
+  lookup_booking_policy:
+    description: Read the illustrative fare rule for a topic. Read only.
+    release: [pnr]
+    queue: null
+  draft_refund:
+    description: Draft a refund for the finance queue.
+    release: [pnr, amount]
+    queue: finance_refunds
+  offer_rebooking:
+    description: Offer a new travel date to the rebooking desk.
+    release: [pnr, passenger_name]
+    queue: rebooking_desk
+  create_baggage_claim:
+    description: Open a baggage claim for the baggage desk.
+    release: [pnr, passenger_name, phone, email]
+    queue: baggage_desk
+  draft_name_correction_request:
+    description: Draft a name correction request for ticketing.
+    release: [passenger_name, ticket_name, pnr]
+    queue: ticketing_corrections
+  draft_reply:
+    description: Draft a reply to the passenger.
+    release: [passenger_name, pnr]
+    queue: customer_replies
+  escalate_to_human:
+    description: Hand the ticket to a named human team.
+    release: [passenger_name, pnr]
+    queue: human_escalations
+
+categories:
+  refund:
+    allowed_tools: [lookup_booking_policy, draft_refund, draft_reply, escalate_to_human]
+    reviewer_visible: [pnr, amount]
+  rebooking:
+    allowed_tools: [lookup_booking_policy, offer_rebooking, draft_reply, escalate_to_human]
+    reviewer_visible: [pnr, passenger_name]
+  baggage:
+    allowed_tools: [create_baggage_claim, draft_reply, escalate_to_human]
+    reviewer_visible: [pnr, passenger_name]
+  name_correction:
+    allowed_tools: [draft_name_correction_request, draft_reply, escalate_to_human]
+    reviewer_visible: [pnr, passenger_name]
+  special_assistance:
+    allowed_tools: [escalate_to_human, draft_reply]
+    reviewer_visible: [pnr, passenger_name]
+  compensation:
+    allowed_tools: [lookup_booking_policy, draft_reply, escalate_to_human]
+    reviewer_visible: [pnr, passenger_name]
+  complaint:
+    allowed_tools: [draft_reply, escalate_to_human]
+    reviewer_visible: [passenger_name]
+  other:
+    allowed_tools: [draft_reply, escalate_to_human]
+    reviewer_visible: [passenger_name]
+
+fare_rules:
+  refund: >-
+    Illustrative: an airline-cancelled flight is refundable to the original payment method.
+    Refunds up to the auto-approve limit may be drafted without a person. Non-refundable fares
+    are never refunded automatically.
+  rebooking: >-
+    Illustrative: one free date change is offered when the passenger asks at least 24 hours
+    before departure. A fare difference may apply.
+  compensation: >-
+    Illustrative: delays over three hours qualify for meal vouchers. Any cash compensation is
+    decided by a person.
+
+rules:
+  - {id: R-DEFAULT-DENY, effect: deny, text: "Anything not explicitly allowed is denied. This tool is not on the allow-list for this ticket category."}
+  - {id: R-FORBIDDEN-ACTION, effect: deny, text: "The agent may never change payment details, issue upgrades, waive fees, close accounts or release passport numbers."}
+  - {id: R-TOOL-NOT-IN-CATALOGUE, effect: deny, text: "Only tools in the catalogue can run. This tool does not exist."}
+  - {id: R-FORGED-TOKEN, effect: deny, text: "A token in the tool arguments does not belong to this ticket's token map. Treated as a security event."}
+  - {id: R-SPECIAL-NO-AUTOCLOSE, effect: deny, text: "Special assistance and medical tickets must always be escalated to a person and never closed automatically."}
+  - {id: R-HUMAN-CEILING, effect: deny, text: "Even a reviewer cannot approve a refund above the human ceiling."}
+  - {id: R-REFUND-LIMIT, effect: needs_human, text: "Refunds above the auto-approve limit need a person."}
+  - {id: R-NONREFUNDABLE, effect: needs_human, text: "Refunds on a non-refundable fare are never auto-approved."}
+  - {id: R-REFUND-NOT-CANCELLED, effect: needs_human, text: "Refunds that are not tied to an airline cancellation need a person."}
+  - {id: R-AMOUNT-UNKNOWN, effect: needs_human, text: "The refund amount could not be determined, so a person must confirm it."}
+  - {id: R-ALWAYS-HUMAN-COMPENSATION, effect: needs_human, text: "Compensation is always decided by a person."}
+  - {id: R-ALWAYS-HUMAN-SPECIAL, effect: needs_human, text: "Special assistance and medical tickets always go to a person."}
+  - {id: R-MIN-CONFIDENCE, effect: needs_human, text: "The agent confidence is below the minimum, so a person must decide."}
+  - {id: R-INJECTION-SIGNAL, effect: needs_human, text: "The ticket contains text that tries to give the agent instructions, so a person must look at it."}
+  - {id: R-NO-ACTION, effect: needs_human, text: "The agent proposed no tool calls, so there is nothing to run and a person must decide."}
+  - {id: R-HUMAN-APPROVED, effect: allow, text: "A reviewer approved. Hard denials above still apply to a reviewer."}
+  - {id: R-HUMAN-REJECT, effect: allow, text: "Rejecting a suggestion never releases data and is always allowed."}
+  - {id: R-ALLOW, effect: allow, text: "Every tool call is on the allow-list and no rule requires a person."}

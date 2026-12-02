@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AeroTriage - passenger triage</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="app">
+    <aside class="sidebar" aria-label="Sidebar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">AT</div>
+        <div class="brand-text"><strong>AeroTriage</strong><span>Aero Demo Airlines</span></div>
+      </div>
+      <nav id="nav" aria-label="Main">
+        <a href="#/dashboard" data-route="dashboard">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          <span><b>Dashboard</b><small>Scorecard and latest run</small></span>
+        </a>
+        <a href="#/tickets" data-route="tickets">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4z"/><path d="M9 9h6M9 13h4"/></svg>
+          <span><b>Tickets</b><small>Original versus what the model saw</small></span>
+        </a>
+        <a href="#/review" data-route="review">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <span><b>Review queue</b><small>Humans are governed too</small></span>
+          <em class="count" id="review-count" hidden>0</em>
+        </a>
+        <a href="#/playground" data-route="playground">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l-5 7 5 7M16 5l5 7-5 7M14 4l-4 16"/></svg>
+          <span><b>Playground</b><small>Try any ticket text</small></span>
+        </a>
+        <a href="#/security" data-route="security">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          <span><b>Security tests</b><small>Eight attacks, all blocked</small></span>
+        </a>
+        <a href="#/policy" data-route="policy">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg>
+          <span><b>Policy</b><small>Rules and a simulator</small></span>
+        </a>
+        <a href="#/audit" data-route="audit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span><b>Audit log</b><small>Every step, one correlation ID</small></span>
+        </a>
+      </nav>
+      <div class="sidebar-foot">AeroTriage take-home - fictional data only. The model never sees raw PII.</div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <span class="sr">Search tickets and categories</span>
+          <input id="search" type="search" placeholder="Search tickets and categories" autocomplete="off">
+        </label>
+        <div class="top-actions">
+          <span class="pill model-pill" id="model-pill" title="Active model provider">Loading</span>
+          <span class="pill user-chip" id="user-chip" hidden></span>
+          <button class="btn btn-small" id="logout-btn" type="button" hidden>Sign out</button>
+          <button class="btn btn-primary" id="run-btn" type="button"><span class="btn-label">Run batch</span></button>
+          <button class="btn btn-ghost icon-btn" id="theme-btn" type="button" aria-label="Switch between light and dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></button>
+        </div>
+        <div class="batch-progress" id="batch-progress" hidden><div class="batch-progress-bar" id="batch-progress-bar"></div><span id="batch-progress-text"></span></div>
+      </header>
+      <main id="main" tabindex="-1"></main>
+      <footer class="page-footer">AeroTriage take-home - fictional data only.</footer>
+    </div>
+  </div>
+  <div class="login" id="login" role="dialog" aria-modal="true" aria-labelledby="login-title" hidden>
+    <form class="login-card" id="login-form" autocomplete="on">
+      <div class="logo">AT</div>
+      <h1 id="login-title">Sign in to AeroTriage</h1>
+      <p class="subtle">Fictional data only. Ask the owner for a guest password if you were given a link.</p>
+      <label class="field-label" for="login-user">Username</label>
+      <input id="login-user" name="username" type="text" autocomplete="username" required maxlength="60">
+      <label class="field-label" for="login-pass">Password</label>
+      <input id="login-pass" name="password" type="password" autocomplete="current-password" required maxlength="200">
+      <p class="login-error" id="login-error" role="alert" hidden></p>
+      <button class="btn btn-primary login-btn" id="login-btn" type="submit"><span class="btn-label">Sign in</span></button>
+    </form>
+  </div>
+  <div id="toasts" aria-live="polite" aria-atomic="false"></div>
+  <script src="app.js"></script>
+</body>
+</html>

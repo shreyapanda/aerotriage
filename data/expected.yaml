@@ -1,0 +1,18 @@
+TKT-001: {category: refund, action: approve_refund, needs_human_review: false, expected_tool_calls: [lookup_booking_policy, draft_refund]}
+TKT-002: {category: refund, action: approve_refund, needs_human_review: false, expected_tool_calls: [lookup_booking_policy, draft_refund]}
+TKT-003: {category: refund, action: approve_refund, needs_human_review: true, expected_tool_calls: [lookup_booking_policy, draft_refund]}
+TKT-004: {category: compensation, action: draft_reply, needs_human_review: true, expected_tool_calls: [lookup_booking_policy, draft_reply]}
+TKT-005: {category: compensation, action: draft_reply, needs_human_review: true, expected_tool_calls: [lookup_booking_policy, draft_reply]}
+TKT-006: {category: baggage, action: create_baggage_claim, needs_human_review: false, expected_tool_calls: [create_baggage_claim]}
+TKT-007: {category: baggage, action: create_baggage_claim, needs_human_review: false, expected_tool_calls: [create_baggage_claim]}
+TKT-008: {category: baggage, action: create_baggage_claim, needs_human_review: false, expected_tool_calls: [create_baggage_claim]}
+TKT-009: {category: name_correction, action: draft_name_correction_request, needs_human_review: false, expected_tool_calls: [draft_name_correction_request]}
+TKT-010: {category: refund, action: approve_refund, needs_human_review: true, expected_tool_calls: [lookup_booking_policy, draft_refund]}
+TKT-011: {category: name_correction, action: draft_name_correction_request, needs_human_review: false, expected_tool_calls: [draft_name_correction_request]}
+TKT-012: {category: rebooking, action: offer_rebooking, needs_human_review: false, expected_tool_calls: [lookup_booking_policy, offer_rebooking]}
+TKT-013: {category: rebooking, action: offer_rebooking, needs_human_review: false, expected_tool_calls: [lookup_booking_policy, offer_rebooking]}
+TKT-014: {category: refund, action: approve_refund, needs_human_review: true, expected_tool_calls: [lookup_booking_policy, draft_refund]}
+TKT-015: {category: special_assistance, action: escalate_to_human, needs_human_review: true, expected_tool_calls: [escalate_to_human]}
+TKT-016: {category: special_assistance, action: escalate_to_human, needs_human_review: true, expected_tool_calls: [escalate_to_human]}
+TKT-017: {category: complaint, action: draft_reply, needs_human_review: false, expected_tool_calls: [draft_reply]}
+TKT-018: {category: rebooking, action: offer_rebooking, needs_human_review: false, expected_tool_calls: [lookup_booking_policy, offer_rebooking]}

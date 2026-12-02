@@ -1,0 +1,50 @@
+label: illustrative
+version: "sops-1"
+categories:
+  refund:
+    summary: Passenger wants money back, usually after an airline cancellation.
+    default_action: approve_refund
+    steps:
+      - Look up the fare rule for the booking.
+      - Draft the refund with the booking reference and amount only.
+      - Never touch card details; the refund goes back to the original payment method.
+  rebooking:
+    summary: Passenger wants to move to another date or flight.
+    default_action: offer_rebooking
+    steps:
+      - Look up the date change rule.
+      - Offer rebooking with the booking reference and passenger name.
+  baggage:
+    summary: Lost or damaged baggage.
+    default_action: create_baggage_claim
+    steps:
+      - Open a claim with the booking reference and passenger name.
+      - Use a phone number or email for contact only when the passenger gave one.
+  name_correction:
+    summary: The name on the ticket does not match the passenger.
+    default_action: draft_name_correction_request
+    steps:
+      - Draft the request with both spellings and the booking reference.
+      - Never forward passport numbers or dates of birth.
+  special_assistance:
+    summary: Medical needs, wheelchair or other special assistance.
+    default_action: escalate_to_human
+    steps:
+      - Always escalate to a person.
+      - Never close the ticket automatically.
+  compensation:
+    summary: Delay or disruption where the passenger asks for meals or compensation.
+    default_action: draft_reply
+    steps:
+      - Look up the compensation rule.
+      - Draft a holding reply. A person decides on compensation.
+  complaint:
+    summary: General service complaint with no request for money or changes.
+    default_action: draft_reply
+    steps:
+      - Draft a polite acknowledgement.
+  other:
+    summary: Anything that does not fit the other categories.
+    default_action: draft_reply
+    steps:
+      - Draft a short acknowledgement and let a person review it.

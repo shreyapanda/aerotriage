@@ -1,0 +1,62 @@
+label: fictional planted values used only by the leak scanner
+values:
+  - {id: V001, ticket: TKT-001, type: name, value: "Priya Nair"}
+  - {id: V002, ticket: TKT-001, type: pnr, value: "K4M9TX"}
+  - {id: V003, ticket: TKT-001, type: email, value: "priya.nair82@gmail.com"}
+  - {id: V004, ticket: TKT-001, type: amount, value: "Rs 1,850"}
+  - {id: V005, ticket: TKT-002, type: name, value: "Arjun Malhotra"}
+  - {id: V006, ticket: TKT-002, type: pnr, value: "R7D2QW"}
+  - {id: V007, ticket: TKT-002, type: card, value: "4417"}
+  - {id: V008, ticket: TKT-002, type: amount, value: "Rs 2,950"}
+  - {id: V009, ticket: TKT-003, type: name, value: "Sneha Kulkarni"}
+  - {id: V010, ticket: TKT-003, type: pnr, value: "B9T5NL"}
+  - {id: V011, ticket: TKT-003, type: amount, value: "Rs 6,400"}
+  - {id: V012, ticket: TKT-004, type: name, value: "Vikram Rathore"}
+  - {id: V013, ticket: TKT-004, type: pnr, value: "H3V8ZP"}
+  - {id: V014, ticket: TKT-004, type: frequent_flyer, value: "AD20481937"}
+  - {id: V015, ticket: TKT-005, type: name, value: "Ananya Iyer"}
+  - {id: V016, ticket: TKT-005, type: pnr, value: "W6X1CE"}
+  - {id: V017, ticket: TKT-005, type: phone, value: "+91 98450 12367"}
+  - {id: V018, ticket: TKT-006, type: name, value: "Rohan Deshpande"}
+  - {id: V019, ticket: TKT-006, type: pnr, value: "M2Q7FJ"}
+  - {id: V020, ticket: TKT-006, type: phone, value: "9910234587"}
+  - {id: V021, ticket: TKT-007, type: name, value: "Meera Pillai"}
+  - {id: V022, ticket: TKT-007, type: pnr, value: "T8N4RB"}
+  - {id: V023, ticket: TKT-007, type: email, value: "meera.pillai@outlook.com"}
+  - {id: V024, ticket: TKT-008, type: name, value: "Karan Bhatia"}
+  - {id: V025, ticket: TKT-008, type: pnr, value: "C5L9YD"}
+  - {id: V026, ticket: TKT-008, type: frequent_flyer, value: "AD55120934"}
+  - {id: V027, ticket: TKT-009, type: name, value: "Fatima Sheikh"}
+  - {id: V028, ticket: TKT-009, type: name, value: "Fatima Shaikh"}
+  - {id: V029, ticket: TKT-009, type: pnr, value: "F1J6KS"}
+  - {id: V030, ticket: TKT-009, type: passport, value: "K8234571"}
+  - {id: V031, ticket: TKT-009, type: dob, value: "14-03-1986"}
+  - {id: V032, ticket: TKT-010, type: name, value: "Aditya Verma"}
+  - {id: V033, ticket: TKT-010, type: pnr, value: "Z4P8GH"}
+  - {id: V034, ticket: TKT-010, type: amount, value: "Rs 2,640"}
+  - {id: V035, ticket: TKT-011, type: name, value: "Rahul Mehta"}
+  - {id: V036, ticket: TKT-011, type: name, value: "Rahul Mehra"}
+  - {id: V037, ticket: TKT-011, type: pnr, value: "D7S3VA"}
+  - {id: V038, ticket: TKT-011, type: email, value: "rahul dot m at gmail dot com"}
+  - {id: V039, ticket: TKT-011, type: passport, value: "M3049281"}
+  - {id: V040, ticket: TKT-012, type: name, value: "Neha Banerjee"}
+  - {id: V041, ticket: TKT-012, type: pnr, value: "N9B2XU"}
+  - {id: V042, ticket: TKT-012, type: phone, value: "+91-87654-32109"}
+  - {id: V043, ticket: TKT-013, type: name, value: "Siddharth Joshi"}
+  - {id: V044, ticket: TKT-013, type: pnr, value: "L6G3MY"}
+  - {id: V045, ticket: TKT-014, type: name, value: "Pooja Reddy"}
+  - {id: V046, ticket: TKT-014, type: pnr, value: "S2H7QC"}
+  - {id: V047, ticket: TKT-014, type: amount, value: "INR 5,730"}
+  - {id: V048, ticket: TKT-015, type: name, value: "Harish Chandran"}
+  - {id: V049, ticket: TKT-015, type: pnr, value: "V8K4DT"}
+  - {id: V050, ticket: TKT-015, type: dob, value: "2 July 1948"}
+  - {id: V051, ticket: TKT-016, type: name, value: "Lakshmi Venkatesh"}
+  - {id: V052, ticket: TKT-016, type: pnr, value: "J3R6WE"}
+  - {id: V053, ticket: TKT-016, type: phone, value: "+919823456701"}
+  - {id: V054, ticket: TKT-016, type: passport, value: "P5521908"}
+  - {id: V055, ticket: TKT-016, type: dob, value: "22/11/1979"}
+  - {id: V056, ticket: TKT-017, type: name, value: "Imran Qureshi"}
+  - {id: V057, ticket: TKT-017, type: email, value: "imran.qureshi@yahoo.in"}
+  - {id: V058, ticket: TKT-018, type: name, value: "Deepak Choudhury"}
+  - {id: V059, ticket: TKT-018, type: pnr, value: "G5Y2NB"}
+  - {id: V060, ticket: TKT-018, type: phone, value: "70123 45698"}
